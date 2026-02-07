@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Envelope Interactive</title>
+<style>
+  body {
+    background: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+  .envelope {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    background: #c0392b;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+  .flap {
+    position: absolute;
+    width: 220px;
+    height: 75px;
+    background: #e74c3c;
+    top: 0;
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 1s ease;
+  }
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+  .letter {
+    position: absolute;
+    top: 150px;
+    left: 20px;
+    width: 180px;
+    height: 130px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    transition: top 1s ease;
+    padding: 15px;
+    box-sizing: border-box;
+    font-size: 16px;
+    color: #c0392b;
+    user-select: none;
+  }
+  .envelope.open .letter {
+    top: 10px;
+  }
+  .buttons {
+    display: flex;
+    gap: 15px;
+  }
+  button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+  }
+  .accept {
+    background-color: #27ae60;
+    color: white;
+  }
+  .accept:hover {
+    background-color: #2ecc71;
+  }
+  .deny {
+    background-color: #c0392b;
+    color: white;
+  }
+  .deny:hover {
+    background-color: #e74c3c;
+  }
+  .message {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    color: #333;
+    min-height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope" onclick="toggleEnvelope()">
+  <div class="flap"></div>
+  <div class="letter">
+    <h3>Happy Anniversary!</h3>
+    <p>This is my piece of heart 💙✨</p>
+  </div>
+</div>
+
+<div class="buttons" id="buttons" style="display:none;">
+  <button class="accept" onclick="acceptLetter(event)">Accept</button>
+  <button class="deny" onclick="denyLetter(event)">Deny</button>
+</div>
+
+<div class="message" id="message"></div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const buttons = document.getElementById('buttons');
+  const message = document.getElementById('message');
+  let isOpen = false;
+
+  function toggleEnvelope() {
+    if (!isOpen) {
+      envelope.classList.add('open');
+      buttons.style.display = 'flex';
+      message.textContent = '';
+      isOpen = true;
+    }
+  }
+
+  function acceptLetter(event) {
+    event.stopPropagation();
+    message.textContent = "Thank yeww daw now ur girl is happy 💙";
+  }
+
+  function denyLetter(event) {
+    event.stopPropagation();
+    message.textContent = "Is ur letter how dare you will reject mines accept it 😢";
+  }
+</script>
+
+</body>
+</html>
